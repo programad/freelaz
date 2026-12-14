@@ -20,8 +20,8 @@ freelaz/
 
 ### Prerequisites
 
-- Node.js 18+
-- npm (comes with Node.js)
+- Node.js 26.15.0 (run `nvm use`)
+- pnpm 12.29.0
 
 ### Setup
 
@@ -30,7 +30,7 @@ freelaz/
    ```bash
    git clone <repository-url>
    cd freelaz
-   npm install
+   pnpm install --frozen-lockfile
    ```
 
 2. **Set up environment variables:**
@@ -43,24 +43,24 @@ freelaz/
    # At minimum, set VITE_ANALYTICS_ID if you want Google Analytics
 
    # Sync environment files to apps
-   npm run sync-env
+   pnpm run sync-env
    ```
 
 3. **Build shared packages:**
 
    ```bash
-   npm run build --workspace=packages/shared
+   pnpm --filter @freelaz/shared run build
    ```
 
 4. **Start development:**
 
    ```bash
    # Start both API and web app
-   npm run dev:all
+   pnpm run dev:all
 
    # Or start individually:
-   npm run dev:api    # API at http://localhost:8787
-   npm run dev        # Web app at http://localhost:5173
+   pnpm run dev:api    # API at http://localhost:8787
+   pnpm run dev        # Web app at http://localhost:5173
    ```
 
 ## 🔧 Environment Variables
@@ -70,7 +70,7 @@ The project uses a centralized environment management system:
 ### Root `.env` file:
 
 - Contains all environment variables
-- Synced to individual apps using `npm run sync-env`
+- Synced to individual apps using `pnpm run sync-env`
 
 ### App-specific files (auto-generated):
 
@@ -96,38 +96,42 @@ CLOUDFLARE_API_TOKEN=your-api-token
 
 ### Root level:
 
-- `npm run dev` - Start web app
-- `npm run dev:api` - Start API
-- `npm run dev:all` - Start both API and web app
-- `npm run build` - Build web app
-- `npm run sync-env` - Sync environment variables
-- `npm run type-check` - Type check all workspaces
+- `pnpm run dev` - Start web app
+- `pnpm run dev:api` - Start API
+- `pnpm run dev:all` - Start both API and web app
+- `pnpm run build` - Build web app
+- `pnpm run sync-env` - Sync environment variables
+- `pnpm run type-check` - Type check all workspaces
 
 ### Web app (`apps/web`):
 
-- `npm run dev --workspace=apps/web`
-- `npm run build --workspace=apps/web`
-- `npm run preview --workspace=apps/web`
+- `pnpm --filter @freelaz/web run dev`
+- `pnpm --filter @freelaz/web run build`
+- `pnpm --filter @freelaz/web run preview`
 
 ### API (`apps/api`):
 
-- `npm run dev --workspace=apps/api`
-- `npm run build --workspace=apps/api`
-- `npm run deploy --workspace=apps/api`
+- `pnpm --filter @freelaz/api run dev`
+- `pnpm --filter @freelaz/api run build`
+- `pnpm --filter @freelaz/api run deploy`
 
 ## 🌐 Deployment
 
 ### Web App (Cloudflare Pages):
 
+Run these commands manually when a deployment is authorized. Build `@freelaz/shared` first.
+
 ```bash
-npm run build --workspace=apps/web
-npm run deploy:web  # Deploys to freelaz-web project
+pnpm --filter @freelaz/web run build
+pnpm run deploy:web  # Deploys to freelaz-web project
 ```
 
 ### API (Cloudflare Workers):
 
+Run this command manually when a deployment is authorized.
+
 ```bash
-npm run deploy:api  # Deploys to freelaz-api worker
+pnpm run deploy:api  # Deploys to freelaz-api worker
 ```
 
 ## 🏛️ Architecture
@@ -162,24 +166,24 @@ The `sync-env.js` script automatically:
 2. **API**: Syncs non-VITE, non-analytics variables to `apps/api/.dev.vars`
 3. **Excludes**: Cloudflare deployment variables (handled by `wrangler.toml`)
 
-Run `npm run sync-env` after updating the root `.env` file.
+Run `pnpm run sync-env` after updating the root `.env` file.
 
 ## 🧪 Development
 
 ### Type Checking
 
 ```bash
-npm run type-check  # All workspaces
-npm run type-check --workspace=apps/web  # Web only
-npm run type-check --workspace=apps/api  # API only
+pnpm run type-check  # All workspaces
+pnpm --filter @freelaz/web run type-check  # Web only
+pnpm --filter @freelaz/api run type-check  # API only
 ```
 
 ### Building
 
 ```bash
-npm run build --workspace=packages/shared  # Build shared package first
-npm run build --workspace=apps/web         # Build web app
-npm run build --workspace=apps/api         # Build API
+pnpm --filter @freelaz/shared run build  # Build shared package first
+pnpm --filter @freelaz/web run build         # Build web app
+pnpm --filter @freelaz/api run build         # Build API
 ```
 
 ## 📝 Notes
@@ -191,10 +195,10 @@ npm run build --workspace=apps/api         # Build API
 
 ## 🤝 Contributing
 
-1. Make sure all type checks pass: `npm run type-check`
-2. Build shared package after changes: `npm run build --workspace=packages/shared`
-3. Sync environment variables: `npm run sync-env`
-4. Test both web and API: `npm run dev:all`
+1. Make sure all type checks pass: `pnpm run type-check`
+2. Build shared package after changes: `pnpm --filter @freelaz/shared run build`
+3. Sync environment variables: `pnpm run sync-env`
+4. Test both web and API: `pnpm run dev:all`
 
 ## 📄 License
 

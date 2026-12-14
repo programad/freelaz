@@ -3,25 +3,21 @@
   "version": "1.0.0",
   "description": "Freelaz - Brazilian Freelancer Rate Calculator - Monorepo",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "npm run dev --workspace=apps/web",
-    "build": "npm run build --workspace=apps/web",
-    "preview": "npm run preview --workspace=apps/web",
-    "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "type-check": "npm run type-check --workspaces --if-present",
+    "dev": "pnpm --filter @freelaz/web run dev",
+    "build": "pnpm --filter @freelaz/web run build",
+    "preview": "pnpm --filter @freelaz/web run preview",
+    "lint": "pnpm -r --if-present run lint",
+    "test": "pnpm -r --if-present run test",
+    "type-check": "pnpm -r --if-present run type-check",
     "sync-env": "node scripts/sync-env.js",
-    "dev:api": "npm run dev --workspace=apps/api",
-    "dev:all": "concurrently \"npm run dev:api\" \"npm run dev\"",
-    "deploy:web": "npm run deploy --workspace=apps/web",
-    "deploy:api": "npm run deploy --workspace=apps/api"
+    "dev:api": "pnpm --filter @freelaz/api run dev",
+    "dev:all": "concurrently \"pnpm run dev:api\" \"pnpm run dev\"",
+    "deploy:web": "pnpm --filter @freelaz/web run deploy",
+    "deploy:api": "pnpm --filter @freelaz/api run deploy"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "10.1.0"
   },
   "keywords": [
     "freelancer",
@@ -31,5 +27,9 @@
     "monorepo"
   ],
   "author": "Danny Gomes <danny@dannygomes.dev> (https://dannygomes.dev)",
-  "license": "MIT"
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^26.15.0"
+  }
 }

@@ -66,7 +66,7 @@ EXCHANGE_RATE_API_KEY=optional-api-key
   if (webEnvVars) {
     fs.writeFileSync(
       WEB_ENV,
-      `# Auto-generated from root .env\n# Do not edit directly - run 'npm run sync-env' instead\n\n${webEnvVars}\n`
+      `# Auto-generated from root .env\n# Do not edit directly - run 'pnpm run sync-env' instead\n\n${webEnvVars}\n`
     );
     console.log("✅ Synced web app .env");
   }
@@ -85,7 +85,7 @@ EXCHANGE_RATE_API_KEY=optional-api-key
   if (apiEnvVars) {
     fs.writeFileSync(
       API_DEV_VARS,
-      `# Auto-generated from root .env\n# Do not edit directly - run 'npm run sync-env' instead\n# This file is used by Cloudflare Workers for local development\n\n${apiEnvVars}\n`
+      `# Auto-generated from root .env\n# Do not edit directly - run 'pnpm run sync-env' instead\n# This file is used by Cloudflare Workers for local development\n\n${apiEnvVars}\n`
     );
     console.log("✅ Synced API .dev.vars");
   }
