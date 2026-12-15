@@ -3,3 +3,8 @@ packages:
   - packages/*
 
 minimumReleaseAge: 4320
+
+# Use the platform packages without running unapproved fallback installers.
+allowBuilds:
+  esbuild: false
+  workerd: false

@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "tsc",
+    "deploy:check": "vite build && cf deploy --prebuilt --dry-run",
     "deploy": "wrangler deploy",
     "type-check": "tsc --noEmit",
     "db:generate": "wrangler d1 migrations create",
@@ -20,8 +21,11 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
     "@cloudflare/workers-types": "4.20260702.1",
+    "cf": "1.1.0",
     "typescript": "7.0.2",
+    "vite": "8.4.2",
     "wrangler": "4.173.1"
   }
 }

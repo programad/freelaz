@@ -203,3 +203,9 @@ pnpm --filter @freelaz/api run build         # Build API
 ## 📄 License
 
 MIT License - see LICENSE file for details.
+
+API Cloudflare packaging can be validated locally with
+`pnpm --filter @freelaz/api run deploy:check`. To check a named environment,
+build with `pnpm --filter @freelaz/api exec vite build --mode staging` and dry-run
+with `pnpm --filter @freelaz/api exec cf deploy --prebuilt --mode staging --dry-run`.
+Use `release` in both commands to select the prior Wrangler production environment.
