@@ -77,8 +77,9 @@ app.get("/api/submissions", async (c) => {
     return c.json({ success: true, data: [], total: 0 });
   }
 
+  const requested = parseInt(c.req.query("limit") || "50", 10);
   const limit = Math.min(
-    parseInt(c.req.query("limit") || "50", 10) || 50,
+    Number.isFinite(requested) && requested > 0 ? requested : 50,
     200
   );
 

@@ -206,7 +206,13 @@ app.get("/api/location/search", async (c) => {
     const query = c.req.query("q");
     const category = c.req.query("category") as LocationData["category"];
     const country = c.req.query("country");
-    const limit = parseInt(c.req.query("limit") || "10");
+    const requestedLimit = parseInt(c.req.query("limit") || "10", 10);
+    const limit = Math.min(
+      Number.isFinite(requestedLimit) && requestedLimit > 0
+        ? requestedLimit
+        : 10,
+      50
+    );
 
     if (!query && !category && !country) {
       return c.json(
@@ -247,7 +253,7 @@ app.get("/api/location/search", async (c) => {
     }
 
     // Apply limit
-    results = results.slice(0, Math.min(limit, 50));
+    results = results.slice(0, limit);
 
     const response = {
       success: true,
